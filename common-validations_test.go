@@ -8,25 +8,21 @@ import (
 
 func TestValidateThatValueIsAccountNumber(t *testing.T) {
 
-	ok, err := common.IsAccountNumber("12345678910")
+	err := common.IsAccountNumber("12345678910")
 
 	if err != nil {
 		t.Errorf("Unexpected error: %v", err)
 	}
-	if !ok {
-		t.Errorf("Expected valid account number, got invalid")
-	}
-
 }
 
 func TestAccountNumberIsLessThanTenDigits(t *testing.T) {
-	ok, err := common.IsAccountNumber("123456789")
+	err := common.IsAccountNumber("123456789")
 
 	if err == nil {
 		t.Errorf("Expected error for account number with less than 10 digits, got nil")
 	}
-	if ok {
-		t.Errorf("Expected invalid account number, got valid")
-	}
 
+	if err != common.ErrInvalidAccountNumber {
+		t.Errorf("Expected ErrInvalidAccountNumber, got %v", err)
+	}
 }
