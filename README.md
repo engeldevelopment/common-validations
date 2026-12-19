@@ -28,24 +28,24 @@ import (
 )
 
 func main() {
-	valid, err := commonvalidations.IsAccountNumber("12345678910")
+	err := commonvalidations.IsAccountNumber("12345678910")
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
 
-	fmt.Println(valid)
+	fmt.Println("Valid account number")
 }
 ```
 
 ## API
 
-### `IsAccountNumber(value string) (bool, error)`
+### `IsAccountNumber(value string) error`
 
 Comprueba que la longitud de `value` esté entre 10 y 20 caracteres, ambos límites incluidos.
 
-- Devuelve `(true, nil)` cuando la longitud es válida.
-- Devuelve `(false, error)` con el mensaje `invalid account number` cuando la longitud es menor a 10 o mayor a 20.
+- Devuelve `nil` cuando la longitud es válida.
+- Devuelve `ErrInvalidAccountNumber` cuando la longitud es menor a 10 o mayor a 20.
 
 > Actualmente esta función valida únicamente la longitud; no verifica que todos los caracteres sean dígitos ni aplica una regla específica de banco o país.
 
