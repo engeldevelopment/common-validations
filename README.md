@@ -57,6 +57,16 @@ Ejecuta todas las pruebas del módulo:
 go test ./...
 ```
 
+## Releases
+
+Al fusionar cambios en `main`, el workflow de release crea automáticamente una versión semántica según los commits:
+
+- `BREAKING CHANGE` o un tipo con `!` incrementa la versión mayor.
+- `feat` incrementa la versión menor.
+- Los demás commits incrementan la versión parche.
+
+El workflow actualiza `CHANGELOG.md`, crea el tag correspondiente y publica una GitHub Release.
+
 ## Desarrollo
 
 Las pruebas viven en `common-validations_test.go` y usan el paquete externo `commonvalidations_test`.
