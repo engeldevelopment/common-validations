@@ -16,7 +16,7 @@ Ejecuta el conjunto de pruebas completo desde la raíz del módulo:
 go test ./...
 ```
 
-Formatea el código Go:
+Formatea el código Go solo cuando haya cambios en los archivos *.go:
 
 ```bash
 gofmt -w .
