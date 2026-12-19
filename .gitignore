@@ -1,0 +1,7 @@
+.idea
+.env
+*.log
+*.out
+*.exe
+*.dll
+*.so
