@@ -42,12 +42,13 @@ func main() {
 
 ### `IsAccountNumber(value string) error`
 
-Comprueba que la longitud de `value` esté entre 10 y 20 caracteres, ambos límites incluidos.
+Comprueba que `value` contenga únicamente dígitos y que su longitud esté entre 10 y 20 caracteres, ambos límites incluidos.
 
 - Devuelve `nil` cuando la longitud es válida.
-- Devuelve `ErrInvalidAccountNumber` cuando la longitud es menor a 10 o mayor a 20.
+- Devuelve `ErrInvalidAccountNumber` si `value` contiene caracteres que no sean dígitos o no pueda convertirse a un número válido.
+- Devuelve `ErrInvalidAccountNumberLength` si la longitud es menor a 10 o mayor a 20.
 
-> Actualmente esta función valida únicamente la longitud; no verifica que todos los caracteres sean dígitos ni aplica una regla específica de banco o país.
+> Esta función no aplica una regla específica de banco o país ni calcula dígitos de control.
 
 ## Pruebas
 
